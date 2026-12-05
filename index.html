@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070910">
+  <title>Webscape — A Journey Through Web Design</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <svg class="sr-svg" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="hypnoticCurve" clipPathUnits="objectBoundingBox">
+        <path d="M0 0 H1 V1 H0 Z"></path>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <div id="experience">
+    <div class="transition-curtain" id="transitionCurtain" aria-hidden="true"></div>
+
+    <section id="hypnoticView" class="hypnotic-view is-active" aria-label="Choose a design style" aria-hidden="false">
+      <header class="hypnotic-header">
+        <a class="logo" href="#" aria-label="Webscape home">WEB<span>SCAPE</span></a>
+        <p class="hypnotic-subtitle">A journey through web design</p>
+      </header>
+
+      <div class="hypnotic-stage">
+        <div class="intro-copy">
+          <p class="eyebrow">The interactive design explorer</p>
+          <h1 class="hypnotic-heading">Explore the world<br>of <span>web design.</span></h1>
+          <p class="intro-description">Every website has a personality. Scroll through different worlds and discover yours.</p>
+        </div>
+        <div id="hypnoticViewport" class="hypnotic-viewport" aria-label="Design styles carousel">
+          <div id="hypnoticTrack" class="hypnotic-track"></div>
+        </div>
+      </div>
+
+      <footer class="hypnotic-footer">
+        <div class="hypnotic-active-readout">
+          <span class="hypnotic-active-label">Selected style</span>
+          <h2 id="hypnoticActiveName" class="hypnotic-active-name">Editorial Design</h2>
+        </div>
+        <div class="hypnotic-controls">
+          <button id="hypnoticPrev" class="hypnotic-nav-btn" type="button" aria-label="Previous style">←</button>
+          <button id="hypnoticEnter" class="hypnotic-enter-btn" type="button">Explore this style <span>↗</span></button>
+          <button id="hypnoticNext" class="hypnotic-nav-btn" type="button" aria-label="Next style">→</button>
+        </div>
+      </footer>
+      <p class="hypnotic-hint">Scroll, swipe, drag or use the arrow keys to explore</p>
+    </section>
+
+    <main id="scene" class="theme-editorial is-hidden" aria-label="Design style showcase" aria-hidden="true">
+      <div class="content">
+        <header class="topbar">
+          <button id="backToPicker" class="picker-button" type="button">← All styles</button>
+          <a class="logo" href="#" aria-label="Webscape home">WEB<span>SCAPE</span></a>
+          <span id="counter" class="top-note">01 / 25</span>
+        </header>
+
+        <section class="main">
+          <div class="copy">
+            <p id="eyebrow" class="eyebrow">01 / DESIGN STYLE</p>
+            <h1 id="styleName" class="style-name">Editorial Design</h1>
+            <p id="description" class="description">A thoughtful layout inspired by magazines, printed pages, and the quiet rhythm of carefully chosen typography.</p>
+            <div class="action-row">
+              <button id="exploreButton" class="explore-button" type="button">Explore next style ↗</button>
+              <span class="hint">A new visual world with every step</span>
+            </div>
+          </div>
+
+          <div class="artwork" id="artwork">
+            <div class="artwork-inner" id="artworkInner">
+              <div class="art-shape shape-one"></div>
+              <div class="art-shape shape-two"></div>
+              <div class="art-shape shape-three"></div>
+              <div class="art-label" id="artLabel">Visual experiment 001</div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="progress-wrap">
+            <span id="progressText" class="counter">01 — 25</span>
+            <div class="progress" role="progressbar" aria-label="Style progress" aria-valuemin="1" aria-valuemax="25" aria-valuenow="1">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+          </div>
+          <nav id="styleList" class="style-dots" aria-label="Choose a design style"></nav>
+          <div class="navigation">
+            <button id="previous" class="nav-button" type="button" aria-label="Previous design style">←</button>
+            <button id="next" class="nav-button" type="button" aria-label="Next design style">→</button>
+          </div>
+        </footer>
+      </div>
+      <p class="scroll-message">Scroll or swipe to discover the next design</p>
+    </main>
+  </div>
+</body>
+</html>

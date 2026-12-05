@@ -1,0 +1,1725 @@
+
+/* =========================================
+   WEBSCAPE — CORE
+   ========================================= */
+
+:root {
+    color-scheme: dark;
+    --accent: #d94b2b;
+    --bg: #070910;
+    --fg: #ffffff;
+    --button-text: #ffffff;
+    --shape-radius: 35%;
+    --text-color: #20201d;
+    --ease: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #070910;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.sr-svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+#experience {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    background: #070910;
+}
+
+.is-hidden {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+.hypnotic-view.is-hidden,
+#scene.is-hidden {
+    z-index: 0;
+}
+
+/* =========================================
+   HYPNOTIC STYLE SELECTOR
+   ========================================= */
+
+.hypnotic-view {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 28px 4vw;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(64, 92, 168, 0.24), transparent 60%),
+        #070910;
+    color: #fff;
+    z-index: 2;
+}
+
+.hypnotic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    min-width: 0;
+}
+
+.logo {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.hypnotic-header .logo span {
+    color: #6ea8ff;
+}
+
+.hypnotic-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.hypnotic-stage {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+}
+
+.hypnotic-heading {
+    padding: 0 8px;
+    text-align: center;
+    font-size: clamp(24px, 3.6vw, 46px);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+}
+
+.hypnotic-viewport {
+    position: relative;
+    width: 100%;
+    height: min(54vh, 430px);
+    min-height: 250px;
+    overflow: hidden;
+    background: #030407;
+    clip-path: url(#hypnoticCurve);
+    perspective: 1100px;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.hypnotic-viewport.is-dragging {
+    cursor: grabbing;
+    touch-action: none;
+}
+
+.hypnotic-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.hypnotic-card {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    width: clamp(210px, 23vw, 310px);
+    height: 84%;
+    margin-left: clamp(210px, 23vw, 310px) / -2;
+    margin-left: calc(clamp(210px, 23vw, 310px) * -0.5);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: left;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+    will-change: transform, opacity;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transform-style: preserve-3d;
+}
+
+.hypnotic-card:hover,
+.hypnotic-card:focus-visible {
+    border-color: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.75);
+}
+
+.hypnotic-card-art {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hypnotic-card-art .shape-one,
+.hypnotic-card-art .shape-two,
+.hypnotic-card-art .shape-three {
+    position: absolute;
+    border-radius: var(--shape-radius);
+}
+
+.hypnotic-card-art .shape-one {
+    width: 56%;
+    height: 56%;
+    left: 22%;
+    top: 10%;
+    background: var(--accent);
+}
+
+.hypnotic-card-art .shape-two {
+    width: 38%;
+    height: 38%;
+    left: 31%;
+    top: 19%;
+    border: 2px solid var(--text-color, #fff);
+}
+
+.hypnotic-card-art .shape-three {
+    width: 18%;
+    height: 18%;
+    left: 41%;
+    top: 29%;
+    background: var(--text-color, #fff);
+}
+
+.hypnotic-card-meta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 20px 18px 26px;
+    color: #fff;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.9),
+        rgba(0, 0, 0, 0.58) 68%,
+        transparent
+    );
+}
+
+.hypnotic-card-index {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    opacity: 0.85;
+}
+
+.hypnotic-card-title {
+    font-size: clamp(19px, 1.9vw, 25px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    overflow-wrap: break-word;
+}
+
+.hypnotic-card-cta {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.hypnotic-card:hover .hypnotic-card-cta {
+    opacity: 1;
+    transform: translateX(4px);
+}
+
+.hypnotic-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.hypnotic-active-readout {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.hypnotic-active-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.55;
+}
+
+.hypnotic-active-name {
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+.hypnotic-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hypnotic-nav-btn {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 50%;
+    font-size: 18px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hypnotic-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: scale(1.06);
+}
+
+.hypnotic-enter-btn {
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #1496ff;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.hypnotic-enter-btn:hover {
+    background: #2fa4ff;
+    transform: translateY(-2px);
+}
+
+.hypnotic-hint {
+    max-width: 100%;
+    padding: 0 8px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.45;
+}
+
+/* =========================================
+   TRANSITIONS
+   ========================================= */
+
+.transition-curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+#experience.is-transitioning .transition-curtain {
+    visibility: visible;
+}
+
+#experience.transition-forward .transition-curtain {
+    animation: curtainWipeForward 0.78s var(--ease) forwards;
+}
+
+#experience.transition-backward .transition-curtain {
+    animation: curtainWipeBackward 0.78s var(--ease) forwards;
+}
+
+.is-outgoing {
+    z-index: 1 !important;
+    pointer-events: none !important;
+    animation: sceneScaleOut 0.78s var(--ease) forwards;
+}
+
+.is-entering {
+    z-index: 5 !important;
+}
+
+#experience.transition-forward .is-entering {
+    animation: sceneWipeForward 0.78s var(--ease) forwards;
+}
+
+#experience.transition-backward .is-entering {
+    animation: sceneWipeBackward 0.78s var(--ease) forwards;
+}
+
+@keyframes sceneScaleOut {
+    from {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    to {
+        transform: scale(0.9) rotate(-1.4deg);
+        filter: brightness(0.72);
+    }
+}
+
+@keyframes curtainWipeForward {
+    from {
+        clip-path: polygon(140% 0, 140% 0, 100% 100%, 100% 100%);
+    }
+    to {
+        clip-path: polygon(-40% 0, 100% 0, 100% 100%, -40% 100%);
+    }
+}
+
+@keyframes sceneWipeForward {
+    from {
+        clip-path: polygon(145% 0, 145% 0, 105% 100%, 105% 100%);
+        transform: scale(1.04);
+    }
+    to {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        transform: scale(1);
+    }
+}
+
+@keyframes curtainWipeBackward {
+    from {
+        clip-path: polygon(0 0, 0 0, -40% 100%, -40% 100%);
+    }
+    to {
+        clip-path: polygon(0 0, 140% 0, 140% 100%, 0 100%);
+    }
+}
+
+@keyframes sceneWipeBackward {
+    from {
+        clip-path: polygon(-5% 0, -5% 0, -45% 100%, -45% 100%);
+        transform: scale(1.04);
+    }
+    to {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        transform: scale(1);
+    }
+}
+
+/* =========================================
+   SHOWCASE LAYOUT
+   ========================================= */
+
+#scene,
+.scene-outgoing {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 3;
+}
+
+#scene::before,
+#scene::after,
+.scene-outgoing::before,
+.scene-outgoing::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+
+#scene::before,
+.scene-outgoing::before {
+    inset: 0;
+    opacity: 0.2;
+}
+
+#scene::after,
+.scene-outgoing::after {
+    width: 45vw;
+    height: 45vw;
+    right: -15vw;
+    bottom: -20vw;
+    border-radius: 50%;
+    background: var(--accent);
+    filter: blur(100px);
+    opacity: 0.2;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 34px 5vw;
+}
+
+.topbar {
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.picker-button {
+    padding: 8px 14px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.picker-button:hover {
+    opacity: 1;
+    background: var(--accent);
+    color: var(--button-text, #111);
+    border-color: var(--accent);
+}
+
+.top-note {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    opacity: 0.65;
+    text-transform: uppercase;
+}
+
+.main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    align-items: center;
+    gap: 4vw;
+}
+
+.copy {
+    max-width: 720px;
+    min-width: 0;
+}
+
+.eyebrow {
+    margin-bottom: 22px;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.72;
+}
+
+.style-name {
+    max-width: 900px;
+    margin-bottom: 26px;
+    font-size: clamp(44px, 7.2vw, 108px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.description {
+    max-width: 440px;
+    font-size: clamp(15px, 1.5vw, 19px);
+    line-height: 1.65;
+    opacity: 0.82;
+}
+
+.action-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+}
+
+.explore-button {
+    padding: 15px 22px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--button-text, #111);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.explore-button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+.hint {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    opacity: 0.55;
+}
+
+/* =========================================
+   ABSTRACT ARTWORK
+   ========================================= */
+
+.artwork {
+    position: relative;
+    height: min(58vh, 540px);
+    min-height: 280px;
+    display: grid;
+    place-items: center;
+    perspective: 1000px;
+}
+
+.artwork-inner {
+    position: relative;
+    width: min(100%, 500px);
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out;
+    will-change: transform;
+}
+
+.art-shape {
+    position: absolute;
+}
+
+.shape-one {
+    width: 72%;
+    height: 72%;
+    left: 14%;
+    top: 14%;
+    background: var(--accent);
+    border-radius: var(--shape-radius, 35%);
+    transform: rotate(-12deg);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.2);
+}
+
+.shape-two {
+    width: 50%;
+    height: 50%;
+    left: 25%;
+    top: 25%;
+    border: 2px solid var(--text-color, #fff);
+    border-radius: var(--shape-radius, 35%);
+    transform: rotate(18deg) translateZ(60px);
+    opacity: 0.7;
+}
+
+.shape-three {
+    width: 25%;
+    height: 25%;
+    left: 38%;
+    top: 38%;
+    background: var(--text-color, #fff);
+    border-radius: 50%;
+    transform: translateZ(100px);
+    mix-blend-mode: difference;
+}
+
+.art-label {
+    position: absolute;
+    right: 2%;
+    bottom: 8%;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+/* =========================================
+   FOOTER AND NAVIGATION
+   ========================================= */
+
+.footer {
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.progress-wrap {
+    flex: 1;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.counter {
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress {
+    flex: 1;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(127, 127, 127, 0.25);
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.45s ease;
+}
+
+.navigation {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-button {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 20px;
+    opacity: 0.75;
+    transition: opacity 0.25s ease, background-color 0.25s ease,
+        color 0.25s ease, transform 0.25s ease;
+}
+
+.nav-button:hover {
+    opacity: 1;
+    background: var(--accent);
+    color: var(--button-text, #111);
+    border-color: var(--accent);
+    transform: scale(1.08);
+}
+
+.style-dots {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transform: translateY(-50%);
+}
+
+.style-dot {
+    position: relative;
+    width: 18px;
+    height: 14px;
+    display: grid;
+    place-items: center;
+}
+
+.style-dot::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.28;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.style-dot:hover::after {
+    opacity: 0.75;
+    transform: scale(1.3);
+}
+
+.style-dot.active::after {
+    opacity: 1;
+    transform: scale(1.75);
+    background: var(--accent);
+}
+
+.scroll-message {
+    position: absolute;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.38;
+    pointer-events: none;
+}
+
+/* =========================================
+   THEME 01 — EDITORIAL
+   ========================================= */
+
+.theme-editorial {
+    --bg: #f2eee5;
+    --fg: #20201d;
+    --accent: #d94b2b;
+    --button-text: #fff;
+    --shape-radius: 0%;
+    --text-color: #20201d;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Georgia, serif;
+}
+
+.theme-editorial .shape-one {
+    border-radius: 0;
+    transform: rotate(8deg);
+}
+
+/* =========================================
+   THEME 02 — BRUTALIST
+   ========================================= */
+
+.theme-brutalist {
+    --bg: #e7ff00;
+    --fg: #111;
+    --accent: #ff3b30;
+    --button-text: #fff;
+    --shape-radius: 0%;
+    --text-color: #111;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Arial Black", Arial, sans-serif;
+}
+
+.theme-brutalist .style-name {
+    text-transform: uppercase;
+}
+
+.theme-brutalist .shape-one {
+    border-radius: 0;
+    transform: rotate(0);
+    box-shadow: 18px 18px 0 #111;
+}
+
+/* =========================================
+   THEME 03 — PAPER CUT
+   ========================================= */
+
+.theme-paper {
+    --bg: #e9d8bb;
+    --fg: #3b2d20;
+    --accent: #b65b3b;
+    --button-text: #fff;
+    --shape-radius: 8%;
+    --text-color: #3b2d20;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Georgia, serif;
+}
+
+.theme-paper::before {
+    background-image: radial-gradient(#8c6d4b 0.7px, transparent 0.7px);
+    background-size: 9px 9px;
+    opacity: 0.15;
+}
+
+.theme-paper .shape-one {
+    border-radius: 8%;
+    box-shadow: 8px 12px 0 rgba(70, 40, 20, 0.2);
+}
+
+/* =========================================
+   THEME 04 — LANDSCAPE
+   ========================================= */
+
+.theme-landscape {
+    --bg: #d6e8d8;
+    --fg: #1d4038;
+    --accent: #e28b50;
+    --button-text: #fff;
+    --shape-radius: 50%;
+    --text-color: #1d4038;
+    background: linear-gradient(#d6e8d8, #a6c9b5);
+    color: var(--fg);
+}
+
+.theme-landscape .shape-one {
+    width: 120%;
+    height: 45%;
+    left: -10%;
+    top: 40%;
+    border-radius: 50% 50% 0 0;
+    transform: rotate(-8deg);
+}
+
+.theme-landscape .shape-two {
+    width: 100%;
+    height: 30%;
+    left: 0;
+    top: 58%;
+    border: none;
+    border-radius: 50% 50% 0 0;
+    background: #77a995;
+    transform: rotate(8deg);
+}
+
+/* =========================================
+   THEME 05 — NEO MINIMAL
+   ========================================= */
+
+.theme-minimal {
+    --bg: #f7f7f5;
+    --fg: #1c1c1c;
+    --accent: #222;
+    --button-text: #fff;
+    --shape-radius: 50%;
+    --text-color: #222;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+.theme-minimal .shape-one {
+    width: 60%;
+    height: 60%;
+    left: 20%;
+    top: 20%;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+.theme-minimal .shape-two,
+.theme-minimal .shape-three {
+    display: none;
+}
+
+/* =========================================
+   THEME 06 — DARK IMMERSIVE
+   ========================================= */
+
+.theme-dark {
+    --bg: #08090d;
+    --fg: #f2f2f5;
+    --accent: #7c5cff;
+    --button-text: #fff;
+    --shape-radius: 50%;
+    --text-color: #fff;
+    background: radial-gradient(circle at 70% 50%, #202034, #08090d 65%);
+    color: var(--fg);
+}
+
+.theme-dark .shape-one {
+    box-shadow: 0 0 100px var(--accent);
+}
+
+/* =========================================
+   THEME 07 — SWISS DESIGN
+   ========================================= */
+
+.theme-swiss {
+    --bg: #f5f1e9;
+    --fg: #141414;
+    --accent: #e53228;
+    --button-text: #fff;
+    --shape-radius: 0%;
+    --text-color: #141414;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+.theme-swiss .shape-one {
+    width: 60%;
+    height: 60%;
+    left: 20%;
+    top: 20%;
+    border-radius: 0;
+}
+
+/* =========================================
+   THEME 08 — RETRO VINTAGE
+   ========================================= */
+
+.theme-retro {
+    --bg: #f2d9a6;
+    --fg: #542c20;
+    --accent: #d95d39;
+    --button-text: #fff;
+    --shape-radius: 50%;
+    --text-color: #542c20;
+    background: repeating-linear-gradient(
+        0deg,
+        #f2d9a6,
+        #f2d9a6 20px,
+        #eacb8e 21px,
+        #eacb8e 22px
+    );
+    color: var(--fg);
+    font-family: Georgia, serif;
+}
+
+.theme-retro .shape-one {
+    border: 10px solid #6c3c2d;
+    border-radius: 50%;
+    box-shadow: 12px 12px 0 #d95d39;
+}
+
+/* =========================================
+   THEME 09 — Y2K
+   ========================================= */
+
+.theme-y2k {
+    --bg: #e9f5ff;
+    --fg: #1826a8;
+    --accent: #ff63d8;
+    --button-text: #1826a8;
+    --shape-radius: 40%;
+    --text-color: #1826a8;
+    background: linear-gradient(135deg, #e9f5ff, #c9c8ff);
+    color: var(--fg);
+}
+
+.theme-y2k .shape-one {
+    border: 3px solid #fff;
+    box-shadow: 0 0 35px #ff63d8;
+    transform: rotate(35deg);
+}
+
+/* =========================================
+   THEME 10 — GLASSMORPHISM
+   ========================================= */
+
+.theme-glass {
+    --bg: #798bc9;
+    --fg: #fff;
+    --accent: #d8e9ff;
+    --button-text: #303b68;
+    --shape-radius: 25%;
+    --text-color: #fff;
+    background: linear-gradient(135deg, #798bc9, #b79dd6);
+    color: var(--fg);
+}
+
+.theme-glass .style-name {
+    text-shadow: 0 4px 20px rgba(24, 30, 72, 0.28);
+}
+
+.theme-glass .shape-one {
+    background: rgba(255, 255, 255, 0.25);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 20px 80px rgba(40, 40, 100, 0.2);
+}
+
+.theme-glass .shape-two {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* =========================================
+   THEME 11 — NEUMORPHISM
+   ========================================= */
+
+.theme-neumorphic {
+    --bg: #d8dce3;
+    --fg: #313a49;
+    --accent: #5c6b80;
+    --button-text: #fff;
+    --shape-radius: 30%;
+    --text-color: #313a49;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+.theme-neumorphic .explore-button {
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: 6px 6px 14px #b7bbc2, -6px -6px 14px #f9fdff;
+}
+
+.theme-neumorphic .explore-button:hover {
+    box-shadow: 8px 8px 18px #b7bbc2, -8px -8px 18px #f9fdff;
+}
+
+.theme-neumorphic .shape-one {
+    background: #d8dce3;
+    box-shadow: 18px 18px 35px #b7bbc2, -18px -18px 35px #f9fdff;
+}
+
+/* =========================================
+   THEME 12 — MAXIMALIST
+   ========================================= */
+
+.theme-maximal {
+    --bg: #ff5a36;
+    --fg: #fff7df;
+    --accent: #ffe600;
+    --button-text: #111;
+    --shape-radius: 10%;
+    --text-color: #fff7df;
+    background: repeating-linear-gradient(
+        45deg,
+        #ff5a36,
+        #ff5a36 15px,
+        #f74a2b 15px,
+        #f74a2b 30px
+    );
+    color: var(--fg);
+}
+
+.theme-maximal .style-name {
+    text-shadow: 0 4px 0 rgba(0, 0, 0, 0.24);
+}
+
+.theme-maximal .shape-one {
+    border-radius: 10%;
+    transform: rotate(30deg);
+    box-shadow: 20px 20px 0 #171717;
+}
+
+/* =========================================
+   THEME 13 — ART DECO
+   ========================================= */
+
+.theme-artdeco {
+    --bg: #101d25;
+    --fg: #f4da9f;
+    --accent: #d6b46c;
+    --button-text: #101d25;
+    --shape-radius: 0%;
+    --text-color: #f4da9f;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Georgia, serif;
+}
+
+.theme-artdeco .shape-one {
+    border: 3px solid var(--accent);
+    background: transparent;
+    border-radius: 0;
+    transform: rotate(45deg);
+}
+
+.theme-artdeco .shape-two {
+    border: 2px solid var(--accent);
+    border-radius: 0;
+    transform: rotate(45deg) scale(0.8);
+}
+
+/* =========================================
+   THEME 14 — CYBERPUNK
+   ========================================= */
+
+.theme-cyber {
+    --bg: #090b19;
+    --fg: #f5f5ff;
+    --accent: #00f5d4;
+    --button-text: #090b19;
+    --shape-radius: 0%;
+    --text-color: #f5f5ff;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+.theme-cyber::before {
+    background-image:
+        linear-gradient(rgba(0, 245, 212, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 212, 0.12) 1px, transparent 1px);
+    background-size: 45px 45px;
+    opacity: 1;
+}
+
+.theme-cyber .shape-one {
+    border: 3px solid #00f5d4;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: 0 0 30px #00f5d4;
+}
+
+/* =========================================
+   THEME 15 — TERMINAL
+   ========================================= */
+
+.theme-terminal {
+    --bg: #050805;
+    --fg: #80ff80;
+    --accent: #80ff80;
+    --button-text: #050805;
+    --shape-radius: 0%;
+    --text-color: #80ff80;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Courier New", monospace;
+}
+
+.theme-terminal .style-name {
+    text-transform: uppercase;
+}
+
+.theme-terminal .shape-one {
+    border: 2px solid #80ff80;
+    border-radius: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 8px,
+        rgba(128, 255, 128, 0.2) 9px
+    );
+}
+
+/* =========================================
+   THEME 16 — ORGANIC NATURE
+   ========================================= */
+
+.theme-organic {
+    --bg: #e5ead7;
+    --fg: #243e2a;
+    --accent: #8cae68;
+    --button-text: #fff;
+    --shape-radius: 45%;
+    --text-color: #243e2a;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Georgia, serif;
+}
+
+.theme-organic .shape-one {
+    border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%;
+    background: #8cae68;
+}
+
+.theme-organic .shape-two {
+    border-color: #243e2a;
+    border-radius: 50% 30% 60% 40%;
+}
+
+/* =========================================
+   THEME 17 — BENTO GRID
+   ========================================= */
+
+.theme-bento {
+    --bg: #f1f1f1;
+    --fg: #141414;
+    --accent: #ff694f;
+    --button-text: #fff;
+    --shape-radius: 20%;
+    --text-color: #141414;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+.theme-bento .shape-one {
+    width: 48%;
+    height: 48%;
+    left: 8%;
+    top: 12%;
+    border-radius: 20%;
+    box-shadow: min(12vw, 110px) min(8vh, 80px) 0 #dedede;
+}
+
+.theme-bento .shape-two {
+    width: 35%;
+    height: 30%;
+    left: 55%;
+    top: 8%;
+    border: none;
+    border-radius: 20%;
+    background: #191919;
+}
+
+/* =========================================
+   THEME 18 — PARALLAX WORLD
+   ========================================= */
+
+.theme-parallax {
+    --bg: #d9e7f2;
+    --fg: #1a2f45;
+    --accent: #6b9ac4;
+    --button-text: #fff;
+    --shape-radius: 50%;
+    --text-color: #1a2f45;
+    background: linear-gradient(#d9e7f2, #91b6d4);
+    color: var(--fg);
+}
+
+.theme-parallax .shape-one {
+    width: 110%;
+    height: 65%;
+    left: -5%;
+    top: 30%;
+    border-radius: 50% 50% 0 0;
+    transform: rotate(-8deg) translateZ(-50px);
+}
+
+.theme-parallax .shape-two {
+    width: 90%;
+    height: 40%;
+    left: 5%;
+    top: 55%;
+    border: none;
+    border-radius: 50% 50% 0 0;
+    background: #527da5;
+}
+
+/* =========================================
+   THEME 19 — CLAYMORPHISM
+   ========================================= */
+
+.theme-clay {
+    --bg: #f0d9e7;
+    --fg: #482a42;
+    --accent: #e99dc6;
+    --button-text: #482a42;
+    --shape-radius: 35%;
+    --text-color: #482a42;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+.theme-clay .shape-one {
+    background: #e99dc6;
+    border-radius: 35%;
+    box-shadow:
+        inset 10px 10px 20px rgba(255, 255, 255, 0.6),
+        inset -10px -10px 20px rgba(140, 70, 120, 0.2),
+        20px 25px 40px rgba(120, 70, 120, 0.2);
+}
+
+/* =========================================
+   THEME 20 — MONOCHROME
+   ========================================= */
+
+.theme-mono {
+    --bg: #111;
+    --fg: #f2f2f2;
+    --accent: #f2f2f2;
+    --button-text: #111;
+    --shape-radius: 0%;
+    --text-color: #f2f2f2;
+    background: var(--bg);
+    color: var(--fg);
+    filter: grayscale(1);
+}
+
+.theme-mono .shape-one {
+    border-radius: 0;
+    background: #f2f2f2;
+}
+
+/* =========================================
+   THEME 21 — KINETIC TYPOGRAPHY
+   ========================================= */
+
+.theme-kinetic {
+    --bg: #ffde00;
+    --fg: #111;
+    --accent: #111;
+    --button-text: #ffde00;
+    --shape-radius: 0%;
+    --text-color: #111;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Arial Black", Arial, sans-serif;
+}
+
+.theme-kinetic .style-name {
+    text-transform: uppercase;
+    transform: skew(-4deg);
+}
+
+.theme-kinetic .shape-one {
+    border-radius: 0;
+    transform: skew(-20deg) rotate(-15deg);
+}
+
+/* =========================================
+   THEME 22 — HANDMADE DOODLE
+   ========================================= */
+
+.theme-doodle {
+    --bg: #fffaf0;
+    --fg: #222;
+    --accent: #ff7c68;
+    --button-text: #fff;
+    --shape-radius: 30%;
+    --text-color: #222;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Trebuchet MS", sans-serif;
+}
+
+.theme-doodle .shape-one {
+    border: 3px dashed #222;
+    background: #ff7c68;
+    border-radius: 30%;
+    transform: rotate(-15deg);
+    box-shadow: none;
+}
+
+/* =========================================
+   THEME 23 — 3D SPATIAL
+   ========================================= */
+
+.theme-spatial {
+    --bg: #14151d;
+    --fg: #f4f4f8;
+    --accent: #8c7cff;
+    --button-text: #fff;
+    --shape-radius: 25%;
+    --text-color: #f4f4f8;
+    background: radial-gradient(circle at center, #292a3a, #14151d);
+    color: var(--fg);
+}
+
+.theme-spatial .shape-one {
+    border-radius: 25%;
+    transform: rotateX(55deg) rotateZ(35deg);
+    box-shadow: 30px 30px 80px rgba(140, 124, 255, 0.4);
+}
+
+/* =========================================
+   THEME 24 — SPLIT SCREEN
+   ========================================= */
+
+.theme-split {
+    --bg: #f4eee6;
+    --fg: #171717;
+    --accent: #c54b35;
+    --button-text: #fff;
+    --shape-radius: 0%;
+    --text-color: #f4eee6;
+    background: linear-gradient(90deg, #f4eee6 50%, #171717 50%);
+    color: var(--fg);
+}
+
+.theme-split .top-note,
+.theme-split .navigation,
+.theme-split .style-dots,
+.theme-split .art-label {
+    color: #f4eee6;
+}
+
+.theme-split .shape-one {
+    left: 25%;
+    top: 10%;
+    width: 50%;
+    height: 80%;
+    border-radius: 0;
+    background: #c54b35;
+}
+
+/* =========================================
+   THEME 25 — SCROLLYTELLING
+   ========================================= */
+
+.theme-story {
+    --bg: #e7e3da;
+    --fg: #1f1f1c;
+    --accent: #7d8c61;
+    --button-text: #fff;
+    --shape-radius: 50%;
+    --text-color: #1f1f1c;
+    background: linear-gradient(#e7e3da, #c7c5b9);
+    color: var(--fg);
+    font-family: Georgia, serif;
+}
+
+.theme-story .shape-one {
+    width: 100%;
+    height: 50%;
+    left: 0;
+    top: 40%;
+    border-radius: 50% 50% 0 0;
+    background: #7d8c61;
+    transform: translateY(20px);
+}
+
+.theme-story .shape-two {
+    width: 80%;
+    height: 30%;
+    left: 10%;
+    top: 60%;
+    border: none;
+    border-radius: 50% 50% 0 0;
+    background: #a8b18c;
+}
+
+/* =========================================
+   RESPONSIVE — TABLET
+   ========================================= */
+
+@media (max-width: 800px) {
+    .hypnotic-view {
+        padding: 20px 5vw;
+    }
+
+    .hypnotic-viewport {
+        height: 46vh;
+    }
+
+    .hypnotic-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hypnotic-active-readout {
+        align-items: center;
+    }
+
+    .content {
+        padding: 22px 6vw;
+    }
+
+    .main {
+        grid-template-columns: 1fr;
+        gap: 0;
+        align-content: center;
+    }
+
+    .copy {
+        position: relative;
+        z-index: 3;
+    }
+
+    .style-name {
+        font-size: clamp(40px, 11vw, 74px);
+    }
+
+    .artwork {
+        position: absolute;
+        right: -10vw;
+        bottom: 15%;
+        width: 65vw;
+        height: 45vh;
+        opacity: 0.36;
+    }
+
+    .description {
+        max-width: 340px;
+    }
+
+    .style-dots {
+        right: 6px;
+    }
+
+    .top-note,
+    .scroll-message,
+    .hint {
+        display: none;
+    }
+
+    .footer {
+        margin-top: 20px;
+    }
+
+    .theme-split {
+        background: linear-gradient(180deg, #f4eee6 68%, #171717 68%);
+    }
+
+    .theme-split .style-dots {
+        color: #171717;
+    }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+    .hypnotic-subtitle {
+        display: none;
+    }
+
+    .hypnotic-card {
+        width: clamp(188px, 56vw, 250px);
+        margin-left: calc(clamp(188px, 56vw, 250px) * -0.5);
+    }
+
+    .hypnotic-hint {
+        font-size: 10px;
+        letter-spacing: 0.1em;
+    }
+
+    .picker-button {
+        padding: 7px 12px;
+        font-size: 10px;
+    }
+
+    .content {
+        padding: 18px 5vw;
+    }
+
+    .style-dots {
+        right: 2px;
+    }
+
+    .style-dot {
+        width: 15px;
+        height: 12px;
+    }
+
+    .progress-wrap {
+        gap: 10px;
+    }
+
+    .counter {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hypnotic-view {
+        padding: 16px 4vw;
+    }
+
+    .hypnotic-heading {
+        font-size: 25px;
+    }
+
+    .hypnotic-viewport {
+        min-height: 220px;
+        height: 40vh;
+    }
+
+    .hypnotic-controls {
+        gap: 7px;
+    }
+
+    .hypnotic-nav-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hypnotic-enter-btn {
+        padding: 10px 14px;
+        font-size: 10px;
+    }
+
+    .style-name {
+        font-size: 38px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .artwork {
+        width: 75vw;
+        height: 38vh;
+    }
+
+    .nav-button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .footer {
+        gap: 10px;
+    }
+}
+
+/* Short laptop screens */
+@media (max-height: 650px) and (min-width: 801px) {
+    .hypnotic-view {
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    .hypnotic-stage {
+        gap: 10px;
+    }
+
+    .hypnotic-viewport {
+        height: 43vh;
+        min-height: 190px;
+    }
+
+    .content {
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .style-name {
+        margin-bottom: 14px;
+        font-size: clamp(38px, 5vw, 72px);
+    }
+
+    .eyebrow {
+        margin-bottom: 12px;
+    }
+
+    .action-row {
+        margin-top: 18px;
+    }
+
+    .artwork {
+        height: 48vh;
+        min-height: 210px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
